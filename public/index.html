@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0o0o0o0.wang</title>
+<meta name="description" content="七个字符，正着反着读都一样。0o0o0o0.wang —— 一个回文域名，和它主人的名片。">
+<meta name="author" content="李雪昕">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="0o0o0o0.wang">
+<meta property="og:description" content="七个字符，正着反着读都一样。">
+<meta property="og:url" content="https://0o0o0o0.wang/">
+<link rel="canonical" href="https://0o0o0o0.wang/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"李雪昕","url":"https://0o0o0o0.wang/","sameAs":["https://github.com/Sniper1211"],"email":"mailto:i@0o0o0o0.wang"}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-family='ui-monospace,Menlo,monospace' font-size='30' fill='%23f7f5f1' text-anchor='middle'%3E0o%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f5f1; --fg:#141413; --dim:#6d6a64; --line:#dcd8d1; --card:#fffdf9;
+    --font: ui-sans-serif, -apple-system, "PingFang SC", "Hiragino Sans GB",
+            "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b0b0c; --fg:#f2efea; --dim:#8b8780; --line:#26262a; --card:#111113; }
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; min-height:100svh; background:var(--bg); color:var(--fg);
+    font-family:var(--font); font-size:16px; line-height:1.75;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:clamp(1.5rem,6vw,4rem) clamp(1.25rem,6vw,2rem);
+    background-image:radial-gradient(120% 90% at 50% -20%, color-mix(in srgb, var(--fg) 6%, transparent), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  .wrap{ width:100%; max-width:36rem; margin:auto; }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--dim); margin:0 0 clamp(1rem,4vw,2rem);
+  }
+  /* ---- 主视觉：0 实心 / o 空心 ---- */
+  .mono{
+    font-family:var(--mono); font-weight:600; margin:0;
+    font-size:clamp(2.9rem,15vw,6.5rem); line-height:.95; letter-spacing:-.03em;
+    cursor:pointer; user-select:none; display:inline-block;
+    border:0; background:none; color:inherit; padding:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mono:focus-visible{ outline:2px solid var(--fg); outline-offset:.35em; border-radius:6px; }
+  .mono .o{ color:transparent; -webkit-text-stroke:1.6px var(--fg); }
+  @supports not (-webkit-text-stroke:1px black){ .mono .o{ color:var(--dim); } }
+  .hint{
+    font-family:var(--mono); font-size:.74rem; color:var(--dim);
+    letter-spacing:.02em; margin:.9rem 0 0; min-height:1.6em;
+  }
+  .lede{
+    font-size:clamp(1.05rem,2.6vw,1.22rem); margin:clamp(1.8rem,5vw,2.6rem) 0 .35rem;
+    text-wrap:balance;
+  }
+  .sub{ color:var(--dim); margin:0; text-wrap:pretty; }
+  .about{
+    margin:clamp(1.8rem,5vw,2.4rem) 0 0; padding-top:clamp(1.3rem,4vw,1.6rem);
+    border-top:1px solid var(--line); color:var(--fg);
+  }
+  .about p{ margin:0 0 .6rem; }
+  .about p:last-child{ margin-bottom:0; }
+  .links{ display:flex; flex-wrap:wrap; gap:.6rem; margin:clamp(1.6rem,4vw,2rem) 0 0; padding:0; list-style:none; }
+  .links a{
+    display:inline-flex; align-items:center; gap:.45rem; text-decoration:none;
+    color:var(--fg); font-size:.9rem; font-family:var(--mono);
+    border:1px solid var(--line); border-radius:999px; padding:.42rem .95rem;
+    background:var(--card); transition:background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .links a:hover{ border-color:var(--fg); transform:translateY(-1px); }
+  .links a:focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
+  .links .soon{ color:var(--dim); cursor:default; }
+  .links .soon:hover{ border-color:var(--line); transform:none; }
+  footer{
+    width:100%; max-width:36rem; margin:clamp(2.4rem,7vw,3.5rem) auto 0;
+    padding-top:1.1rem; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:.72rem; color:var(--dim);
+    display:flex; flex-wrap:wrap; gap:.4rem 1rem; justify-content:space-between;
+  }
+  footer a{ color:var(--dim); text-decoration:none; border-bottom:1px solid var(--line); }
+  footer a:hover{ color:var(--fg); border-color:var(--fg); }
+  @media (prefers-reduced-motion:reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="sr-only">0o0o0o0.wang —— 李雪昕</h1>
+  <p class="eyebrow">回文域名 · since 2019</p>
+
+  <button class="mono" id="mono" type="button" aria-label="域名 0o0o0o0.wang，点击换一种写法">
+    <span aria-hidden="true"><span class="z">0</span><span class="o">o</span><span class="z">0</span><span class="o">o</span><span class="z">0</span><span class="o">o</span><span class="z">0</span></span>
+  </button>
+  <p class="hint" id="hint">正读反读都一样 · 点一下，换一种写法</p>
+
+  <p class="lede">七个字符，全是 <code>0</code> 或 <code>o</code>。</p>
+  <p class="sub">它有 128 种写法，只有一种是真的。一半实心，一半空心——就像这个域名本身，你得盯着看才分得清。</p>
+
+  <section class="about">
+    <p>李雪昕。写代码，也写点别的。</p>
+    <!-- TODO: 想加一句自我介绍就改这里（建议保留 1–2 句真实内容，避免被判"空壳网站"） -->
+    <p>这里暂时只放一张名片。博客和项目在下面。</p>
+  </section>
+
+  <ul class="links">
+    <li><a href="https://github.com/Sniper1211" target="_blank" rel="noopener me">GitHub</a></li>
+    <li><a href="mailto:i@0o0o0o0.wang">i@0o0o0o0.wang</a></li>
+    <li><a class="soon" href="#" aria-disabled="true">博客 · 筹备中</a></li>
+  </ul>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> 0o0o0o0.wang</span>
+  <!-- TODO: 把下面的占位备案号换成你真实的备案号（必须与备案主体一致），否则不要上线 -->
+  <span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备XXXXXXXX号-1</a></span>
+</footer>
+
+<script>
+  // 装饰：点击主视觉，随机换一种 0/o 组合（2^7 = 128 种）
+  (function () {
+    var el = document.getElementById('mono');
+    var hint = document.getElementById('hint');
+    var total = 128;
+    el.addEventListener('click', function () {
+      var n = 1 + Math.floor(Math.random() * (total - 1));
+      var bits = n.toString(2).padStart(7, '0');
+      var html = '';
+      for (var i = 0; i < 7; i++) {
+        html += bits[i] === '1' ? '<span class="o">o</span>' : '<span class="z">0</span>';
+      }
+      el.firstElementChild.innerHTML = html;
+      hint.textContent = '第 ' + n + ' 种写法 · 只有一种能打开这个站';
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
