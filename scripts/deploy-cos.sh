@@ -14,7 +14,16 @@ cd "$ROOT"
 DRY=""
 [[ "${1:-}" == "--dry-run" ]] && DRY="--dry-run"
 
-# --- 读取 .env（不覆盖已存在的环境变量，方便 CI 注入）---
+# --- 凭据来源，优先级从低到高：本机配置 → 项目 .env → 已存在的环境变量 ---
+# 1) 本机私密配置（推荐，不放在仓库目录里，权限 600）
+CONF="${TENCENT_CONF:-$HOME/.config/tencent/0o0o0o0.ini}"
+if [[ -f "$CONF" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$CONF"
+  set +a
+fi
+# 2) 项目 .env（已在 .gitignore 里）
 if [[ -f .env ]]; then
   set -a
   # shellcheck disable=SC1091
