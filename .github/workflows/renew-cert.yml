@@ -1,0 +1,27 @@
+name: renew-cert
+
+# 每周一自动检查证书；剩余不足 30 天才真的申请+部署，平时什么都不做。
+# 手动触发：Actions → renew-cert → Run workflow
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # 每周一 11:00（北京时间）
+  workflow_dispatch:
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 检查并续期
+        env:
+          SECRET_ID: ${{ secrets.COS_SECRET_ID }}
+          SECRET_KEY: ${{ secrets.COS_SECRET_KEY }}
+          COS_BUCKET: ${{ secrets.COS_BUCKET }}
+          COS_REGION: ${{ secrets.COS_REGION }}
+          SITE_DOMAIN: 0o0o0o0.wang
+        run: python3 scripts/renew-cert.py full --threshold 30

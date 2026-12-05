@@ -74,6 +74,24 @@ npx vercel --prod        # 首次会要求登录，项目里已有 vercel.json
 10 分钟能上线，**但它和「保活」是反的**：页面活着，备案会慢慢掉。
 只适合你想先看效果、或者本来就不在乎这个备案的情况。
 
+## 证书续期（自动）
+
+免费证书 90 天，到期不会自动续。这里有一套全自动链路：
+
+```bash
+./scripts/renew-cert.py status      # 看现有证书和剩余天数
+./scripts/renew-cert.py full --dry-run
+./scripts/renew-cert.py full        # 剩余 <30 天才真的续
+./scripts/renew-cert.py verify      # 采样校验线上 TLS
+./scripts/renew-cert.py rollback    # 出问题回退到上次备份
+```
+
+链路：`SSL ApplyCertificate(DNS_AUTO) → 等签发 → DeployCertificateInstance(ResourceType=cos) → 回读绑定 → 线上采样`
+GitHub Actions 每周一自动跑一次（`.github/workflows/renew-cert.yml`），只读检查，到期前 30 天才会动手。
+
+> 注意：COS 的证书绑定是**异步**的，控制台回写通常几分钟、边缘全量分发可能到 30 分钟。
+> 这期间不同边缘节点可能各拿一个证书，属正常现象，旧证书在有效期内不会导致访问失败。
+
 ## 备案维护清单
 
 - [ ] 页脚备案号换成真实的，并链接到 `https://beian.miit.gov.cn/`
